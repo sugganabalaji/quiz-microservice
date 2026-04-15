@@ -14,13 +14,13 @@ import java.util.List;
 @FeignClient("QUESTION-MICROSERVICE")
 public interface QuizFeignInterface {
 
-    @GetMapping("/generate")
+    @GetMapping("/questions/generate")
     public ResponseEntity<List<Long>> generateQuestionsForQuiz(@RequestParam String category,
                                                                @RequestParam Long noOfQ);
 
-    @PostMapping("/getQuestions")
+    @PostMapping("/questions/getQuestions")
     public ResponseEntity<List<QuestionModel>> getQuestions(@RequestBody List<Long> questionIds);
 
-    @PostMapping("/checkScore")
+    @PostMapping("/questions/checkScore")
     public ResponseEntity<Long> getScore(@RequestBody List<UserResponse> responses);
 }

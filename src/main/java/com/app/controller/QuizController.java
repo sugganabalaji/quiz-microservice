@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -31,20 +30,24 @@ public class QuizController {
         return new ResponseEntity<>("Quiz Created with ID: " + createdQuiz.getId(), HttpStatus.CREATED);
     }
 
-    @GetMapping("/get/{id}")
-    public ResponseEntity<List<QuestionModel>> getQuestionsByQuizId(@PathVariable Long id) {
-        Quiz quiz = quizService.getQuizById(id);
+    @GetMapping("/get/{quizId}")
+    public ResponseEntity<List<QuestionModel>> getQuestionsByQuizId(@PathVariable Long quizId) {
+        Quiz quiz = quizService.getQuizById(quizId);
         if (quiz == null) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
-        List<QuestionModel> questions = null;//quizService.getQuizQuestions(id);
+        List<QuestionModel> questions = quizService.getQuizQuestions(quiz);
         return new ResponseEntity<>(questions, HttpStatus.OK);
     }
 
     @PostMapping("/submit/{quizId}")
     public ResponseEntity<String> submitQuiz(@PathVariable Long quizId,
                                              @RequestBody List<UserResponse> userResponses) {
-        int score = quizService.calculateResult(quizId, userResponses);
-        return new ResponseEntity<>("Your score: " + score, HttpStatus.OK);
+        Long score = quizService.calculateResult(quizId, userResponses);
+        String response = String.format("""
+                Your score: %d/%d
+                Percentage: %.2f%%
+                """, score, userResponses.size(), (score * 100.0) / userResponses.size());
+        return new ResponseEntity<>(response, HttpStatus.OK);
     }
 }

@@ -3,13 +3,18 @@ spring:
     name: quiz-microservice
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/Dev
+    url: jdbc:postgresql://localhost:5432/QA
     username: postgres
     password: root
+
   jpa:
     hibernate:
       ddl-auto: update
     show-sql: true
+    properties:
+      hibernate:
+        show_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
 
 server:
   port: 8090
